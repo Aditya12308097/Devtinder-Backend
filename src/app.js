@@ -23,7 +23,7 @@ connectDB().then(()=>{
     console.log("Server is listening on port 3000!!!");
     });
 })
-.catch((err)=>{
+.catch((err)=>{         
     console.error("Some Error Ocurred!!!! " + err);
 })
 

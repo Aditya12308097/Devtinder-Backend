@@ -72,7 +72,11 @@ const userSchema = new mongoose.Schema({
     about:{
         type:String,
         default:"I am a Software Engineer!!!",
-
+        validate(value){
+            if(value.length > 100){
+                throw new Error("Please keep about section short!!!!!!!");
+            }
+        }
     }
 },{
     timestamps:true,// this will add when you inserted new document and when you last updated the document

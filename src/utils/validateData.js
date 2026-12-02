@@ -18,6 +18,14 @@ const validateSignupData = (req)=>{
     }
 }
 
+const validatePatchData = (req)=>{
+    const data = req.body;
+    const allowedUpdates = ["firstName","lastName","gender","photoURL","about","skills","age"];
+    const isAllowed = Object.keys(data).every((field)=>allowedUpdates.includes(field));
+    return isAllowed;
+}
+
 module.exports = {
     validateSignupData,
+    validatePatchData,
 }
